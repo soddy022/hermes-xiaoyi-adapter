@@ -1,0 +1,18 @@
+diff --git a/gateway/run.py b/gateway/run.py
+index 708106ad8..37e5b8d16 100644
+--- a/gateway/run.py
++++ b/gateway/run.py
+@@ -6195,6 +6195,13 @@ class GatewayRunner(GatewayAuthorizationMixin, GatewayKanbanWatchersMixin, Gatew
+                 return None
+             return QQAdapter(config)
+ 
++        elif platform == Platform.XIAOYI:
++            from gateway.platforms.xiaoyi import XiaoyiAdapter, check_xiaoyi_requirements
++            if not check_xiaoyi_requirements():
++                logger.warning("Xiaoyi: XIAOYI_AK/XIAOYI_SK/XIAOYI_AGENT_ID not configured")
++                return None
++            return XiaoyiAdapter(config)
++
+         elif platform == Platform.YUANBAO:
+             from gateway.platforms.yuanbao import YuanbaoAdapter, WEBSOCKETS_AVAILABLE
+             if not WEBSOCKETS_AVAILABLE:

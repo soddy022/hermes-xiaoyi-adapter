@@ -1,0 +1,53 @@
+# Hermes Agent 配置文件示例（小艺平台部分）
+#
+# 路径：~/.hermes/config.yaml
+#
+# ⚠️ 重要：凭证必须放在 platforms.xiaoyi.extra 下
+# 错误：xiaoyi: { ak: "...", sk: "...", agent_id: "..." }   ← 适配器不会读取
+# 正确：platforms.xiaoyi.extra: { ak: "...", sk: "...", agent_id: "..." }
+
+platforms:
+  xiaoyi:
+    # 启用小艺平台
+    enabled: true
+
+    # 凭证放在 extra 子节点（必须）
+    extra:
+      # 华为开发者平台分配的 Access Key
+      ak: "<YOUR_ACCESS_KEY_HERE>"
+
+      # 签名密钥（绝对不能提交到 git）
+      sk: "<YOUR_SECRET_KEY_HERE>"
+
+      # 小艺平台创建的 Agent 唯一标识
+      agent_id: "<YOUR_AGENT_ID_HERE>"
+
+      # === 可选：自定义端点（一般保持默认） ===
+      # WebSocket 主服务器
+      ws_url: "wss://hag.cloud.huawei.com/openclaw/v1/ws/link"
+
+      # WebSocket 备用服务器（IP 直连，用于主站故障）
+      backup_ip: "116.63.174.231"
+
+# === 可选：环境变量替代方案 ===
+# 如果你不想把凭证写进 config.yaml，可以用环境变量：
+#
+#   export XIAOYI_AK="<your-ak>"
+#   export XIAOYI_SK="<your-sk>"
+#   export XIAOYI_AGENT_ID="<your-agent-id>"
+#
+# 适配器会按以下优先级读取：
+#   1. platforms.xiaoyi.extra.{ak,sk,agent_id}   ← 最高
+#   2. 环境变量 XIAOYI_AK / XIAOYI_SK / XIAOYI_AGENT_ID
+#   3. 留空（发出警告，不连接）
+
+# === 可选：访问控制（dm_policy）===
+# dm_policy: "open"      # 任何小艺用户都可以对话（默认）
+# dm_policy: "approved"  # 需要在白名单中的用户才能对话
+# dm_policy: "closed"    # 关闭（仅用于测试）
+#
+# 白名单配置（在 config.yaml 其他位置）：
+# approved_dms:
+#   xiaoyi:
+#     - "user_account_id_1"
+#     - "user_account_id_2"

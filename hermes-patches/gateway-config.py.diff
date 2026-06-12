@@ -1,0 +1,22 @@
+diff --git a/gateway/config.py b/gateway/config.py
+index 33df3b1ac..ec1405263 100644
+--- a/gateway/config.py
++++ b/gateway/config.py
+@@ -162,6 +162,7 @@ class Platform(Enum):
+     WEIXIN = "weixin"
+     BLUEBUBBLES = "bluebubbles"
+     QQBOT = "qqbot"
++    XIAOYI = "xiaoyi"
+     YUANBAO = "yuanbao"
+     @classmethod
+     def _missing_(cls, value):
+@@ -488,6 +489,9 @@ _PLATFORM_CONNECTED_CHECKERS: dict[Platform, Callable[[PlatformConfig], bool]] =
+         (cfg.extra.get("client_id") or os.getenv("DINGTALK_CLIENT_ID"))
+         and (cfg.extra.get("client_secret") or os.getenv("DINGTALK_CLIENT_SECRET"))
+     ),
++    Platform.XIAOYI: lambda cfg: bool(
++        cfg.extra.get("ak") and cfg.extra.get("sk") and cfg.extra.get("agent_id")
++    ),
+ }
+ 
+ 
